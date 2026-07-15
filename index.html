@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+</head>
+<style>
+    *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #f3f3f3;
+    padding: 20px;
+}
+
+.container{
+    width: 100%;
+    max-width: 420px;
+    background: black;
+    padding: 20px;
+    border-radius: 20px;
+}
+
+#display{
+    margin-bottom: 20px;
+}
+
+input{
+    width: 100%;
+    padding: 20px;
+    font-size: 2rem;
+    border: none;
+    border-radius: 15px;
+    background: rgb(74,71,71);
+    color: white;
+    text-align: right;
+    outline: none;
+}
+
+.row2{
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+button{
+    width: 100%;
+    aspect-ratio: 1/1;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: white;
+    background: rgb(74,71,71);
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover{
+    background: hsl(0,0%,40%);
+}
+
+button:active{
+    background: hsl(0,0%,50%);
+}
+
+#orange{
+    background: rgb(221,151,20);
+}
+
+#orange:hover{
+    background: rgb(212,255,253);
+    color: black;
+}
+
+/* Tablets */
+@media (max-width:768px){
+    .container{
+        max-width:380px;
+    }
+
+    button{
+        font-size:1.2rem;
+    }
+
+    input{
+        font-size:1.8rem;
+    }
+}
+
+/* Mobile */
+@media (max-width:480px){
+    body{
+        padding:15px;
+    }
+
+    .container{
+        max-width:100%;
+        padding:15px;
+    }
+
+    .row2{
+        gap:8px;
+    }
+
+    button{
+        font-size:1rem;
+    }
+
+    input{
+        font-size:1.5rem;
+        padding:16px;
+    }
+}
+
+/* Very Small Phones */
+@media (max-width:320px){
+    button{
+        font-size:.9rem;
+    }
+
+    input{
+        font-size:1.2rem;
+    }
+}
+
+</style>
+
+<body>
+    
+    <div class="container">
+
+
+
+        <div class="buttons">
+            <div id="display">
+                <input readonly id="calDisplay">
+            </div>
+
+
+            <div class="row2">
+                <button id="orange" onclick="cleardisplay()" >AC</button>
+                <button id="orange"  onclick="appendtoDisplay ('%')">%</button>
+                <button id="orange" >M+</button>
+                <button id="orange" >M-</button>
+            </div>
+            <div class="row2">
+                <button onclick="appendtoDisplay ('7')">7</button>
+                <button onclick="appendtoDisplay ('8')">8</button>
+                <button onclick="appendtoDisplay ('9')">9</button>
+                <button id="orange"  onclick="appendtoDisplay ('*')">*</button>
+            </div>
+            <div class="row2">
+                <button onclick="appendtoDisplay ('4')">4</button>
+                <button onclick="appendtoDisplay ('5')">5</button>
+                <button onclick="appendtoDisplay ('6')">6</button>
+                <button id="orange"  onclick="appendtoDisplay ('-')">-</button>
+            </div>
+            <div class="row2">
+                <button onclick="appendtoDisplay ('1')">1</button>
+                <button onclick="appendtoDisplay ('2')">2</button>
+                <button onclick="appendtoDisplay ('3')">3</button>
+                <button id="orange"  onclick="appendtoDisplay ('+')">+</button>
+            </div>
+            <div class="row2">
+                <button onclick="appendtoDisplay ('0')" >0</button>
+                <button  onclick="appendtoDisplay ('.')">.</button>
+                <button id="orange"  id="zero"  onclick="calculate ()">=</button>
+            </div>
+        </div>
+    </div>
+
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>
